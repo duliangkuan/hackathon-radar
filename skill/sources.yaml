@@ -1,0 +1,191 @@
+# ============================================================
+# hackathon-radar · 国内黑客松信息源清单（皇冠资产）
+# ------------------------------------------------------------
+# 这份清单是本项目的核心。欢迎社区 PR 新增 / 修正源。
+# 分层依据（2026-07 实测）：
+#   tier: 1  纯 HTML、字段较全、活跃 —— 每次扫描必抓
+#   tier: 2  能抓但需渲染 / 字段不全 / 触发式 —— 视情况抓
+#   tier: 3  只能靠关键词搜索 / 公众号 —— 不做定时轮询，靠 search 触发
+#
+# fetch 方式说明：
+#   html    —— 直接 WebFetch 列表页即可拿到活动条目
+#   spa     —— 前端渲染，raw HTML 拿不到字段，需 browser-cdp 或改用 search
+#   search  —— 无稳定列表入口，用 WebSearch 关键词监控触发
+#
+# ⚠️ 通用规律：列表页只有「标题+状态+粗略时间」，
+#    「报名截止 / 报名入口 / 奖金 / 赛题」几乎都要点进详情页二次抓取。
+# ============================================================
+
+meta:
+  updated: "2026-07-14"
+  note: "分层来自实测 WebFetch 验证，非印象。停更 / 反爬的源已标注。"
+
+sources:
+  # ---------- 🥇 一级源：纯 HTML，优先接入 ----------
+  - id: datafountain
+    name: DataFountain 竞赛
+    url: https://www.datafountain.cn/competitions
+    tier: 1
+    fetch: html
+    category: [AI, 算法, 应用]
+    active: high
+    detail_hint: "列表能拿到 截止时间/主办方/奖金/赛题方向；报名入口需进详情页"
+    notes: "常年滚动多批，字段在国内源里算全的。"
+
+  - id: huaweicloud-competition
+    name: 华为云开发者大赛
+    url: https://developer.huaweicloud.com/competition
+    tier: 1
+    fetch: html
+    category: [云, AI, 应用]
+    active: high
+    detail_hint: "列表有 名称/状态/截止时间；奖金/主办进详情页"
+    notes: "多赛事并行，纯 HTML 直出。"
+
+  - id: volcengine-activities
+    name: 火山引擎开发者活动
+    url: https://developer.volcengine.com/activities
+    tier: 1
+    fetch: html
+    category: [AI, 大模型, 应用]
+    active: high
+    detail_hint: "有状态筛选；需自己区分『大赛』vs『沙龙/city 站』"
+    notes: "服务端直出。过滤出黑客松/大赛类，忽略线下沙龙。"
+
+  - id: tiaozhanbei
+    name: 挑战杯
+    url: https://www.tiaozhanbei.net
+    tier: 1
+    fetch: html
+    category: [高校, 创新创业]
+    active: mid
+    detail_hint: "有日期/主办；奖金/入口进详情页；按赛题判断是否算黑客松性质"
+    notes: "省赛全年陆续公告。偏高校创新创业。"
+
+  - id: adventurex
+    name: AdventureX 青年黑客松
+    url: https://adventure-x.org
+    tier: 1
+    fetch: html
+    category: [青年, 通用]
+    active: annual
+    detail_hint: "单页字段最全：截止/入口/主办/奖金四项直命中"
+    notes: "一年一次固定年度活动，当『固定日历项』而非扫描流。"
+
+  # ---------- 🥈 二级源：需渲染 / 字段不全 / 触发式 ----------
+  - id: tianchi
+    name: 阿里天池
+    url: https://tianchi.aliyun.com/competition
+    tier: 2
+    fetch: spa
+    category: [AI, 算法]
+    active: high
+    detail_hint: "全站 JS-SPA，raw HTML 拿不到字段，需 browser-cdp 渲染"
+    notes: "有黑客松性质赛事（如魔搭 Create@AI 黑客马拉松）。MVP 阶段可先用 WebSearch 迂回。"
+
+  - id: xfyun-challenge
+    name: 讯飞开放平台大赛
+    url: https://challenge.xfyun.cn
+    tier: 2
+    fetch: spa
+    category: [AI, 语音, 应用]
+    active: high
+    detail_hint: "SPA，能抓板块摘要拿不到题目级字段"
+
+  - id: ascend-aaic
+    name: 昇腾 AI 创新大赛 AAIC
+    url: https://www.hiascend.com/developer/aicc
+    tier: 2
+    fetch: spa
+    category: [AI, 昇腾]
+    active: annual
+    detail_hint: "SPA，规模万人级但官网抓不到字段"
+
+  - id: competehub
+    name: CompeteHub / AI 赛事通
+    url: https://competehub.dev
+    tier: 2
+    fetch: spa
+    category: [AI, 黑客松]
+    active: high
+    detail_hint: "专做 AI 竞赛+黑客松聚合，号称 24h 更新 1000+ 条"
+    notes: "⚠️ 实测 403 反爬，需真实浏览器 UA；且是二次聚合（源自 Luma/Unstop+机翻标题），标题需交叉核验。"
+
+  - id: heywhale
+    name: 和鲸社区
+    url: https://www.heywhale.com/home/competition
+    tier: 2
+    fetch: spa
+    category: [数据科学, AI]
+    active: mid
+    detail_hint: "纯 SPA 空壳，无内嵌 JSON，需渲染或逆向 API"
+
+  - id: cnsoftbei
+    name: 中国软件杯
+    url: http://www.cnsoftbei.com
+    tier: 2
+    fetch: html
+    category: [高校, 软件]
+    active: annual
+    detail_hint: "半静态，赛题方向清楚，报名信息需翻页；一年一届"
+
+  # ---------- 🥉 三级源：关键词搜索触发，不定时轮询 ----------
+  - id: juejin
+    name: 稀土掘金 活动
+    url: https://juejin.cn
+    tier: 3
+    fetch: search
+    category: [开发者, AI]
+    active: mid
+    detail_hint: "单场活动落地页 SSR 干净可读（字段全），但无稳定列表入口，URL 每次不同"
+    search_queries:
+      - "掘金 黑客马拉松 2026 报名"
+      - "稀土掘金 hackathon 报名"
+
+  - id: huodongxing
+    name: 活动行（企业黑客松单场报名页）
+    url: https://www.huodongxing.com
+    tier: 3
+    fetch: search
+    category: [通用, 企业]
+    active: mid
+    detail_hint: "站内搜索需 JS 交互不可靠，用 site: 迂回"
+    search_queries:
+      - "site:huodongxing.com 黑客松"
+      - "site:huodongxing.com hackathon 报名"
+
+  - id: hongkong-plus
+    name: 互联网+ 大学生创新创业大赛
+    url: https://cy.ncss.cn
+    tier: 3
+    fetch: search
+    category: [高校, 创新创业]
+    active: seasonal
+    detail_hint: "需 JS 渲染；报名季（4-7月）外基本无内容，季节性强"
+    search_queries:
+      - "互联网+ 大学生创新创业大赛 2026 报名"
+
+# ============================================================
+# 通用关键词监控（补新鲜度，覆盖清单外的临时黑客松）
+# 每次扫描都跑这批 WebSearch，捞出最近新开的报名
+# ============================================================
+watch_queries:
+  - "黑客松 2026 报名 截止"
+  - "AI 黑客松 报名"
+  - "大模型应用大赛 2026 报名"
+  - "Agent 黑客松 报名"
+  - "hackathon 中国 2026 报名"
+  - "开发者大赛 2026 报名 奖金"
+
+# ============================================================
+# 已排除的源（记录，避免重复踩坑）
+# ============================================================
+excluded:
+  - {name: DoraHacks, reason: "WebFetch 405 反爬 + 偏 Web3/加密赛道，与国内 AI/软件黑客松重合低"}
+  - {name: 百度飞桨 AI Studio, reason: "403 Forbidden"}
+  - {name: 奇绩创坛, reason: "核实为创业加速器（创业营+Demo Day 投股权），不办黑客松"}
+  - {name: 腾讯云开发者赛事, reason: "聚合页数据陈旧到 2022-2024，已停滞更新"}
+  - {name: MLH, reason: "2026 赛季 0 中国场次"}
+  - {name: Devpost, reason: "无官方 API，中国区仅零星个案，适合已知 URL 补字段而非扫描发现"}
+  - {name: 蓝桥杯, reason: "SPA 模板变量未渲染，需逆向 API；且偏算法赛"}
+  - {name: Biendata, reason: "近乎半休眠，一年个位数场"}

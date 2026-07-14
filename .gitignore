@@ -1,0 +1,19 @@
+# 本地状态与产物，不入库
+state/seen.json
+digests/*.md
+!digests/.gitkeep
+
+# 临时候选
+**/candidates.json
+*.tmp
+
+# Python
+__pycache__/
+*.pyc
+
+# 编辑器
+.vscode/
+.idea/
+.DS_Store
+**/candidates_real.json
+**/classified*.json

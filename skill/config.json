@@ -1,0 +1,11 @@
+{
+  "channels": ["feishu", "email"],
+  "email_to": "olando@zencurtain.com",
+  "lark_target": {
+    "type": "chat",
+    "id": "",
+    "_note": "留空时 skill 会用 lark-cli im +chat-search / +chat-list 帮你找到 chat_id 或用 --user-id 发给自己，确认后回填这里"
+  },
+  "urgent_days": 7,
+  "default_tiers": [1]
+}
